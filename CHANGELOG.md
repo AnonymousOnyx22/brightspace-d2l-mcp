@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.10
+
+- Update dependencies, including the MCP SDK (1.32.3), playwright-core 1.66 and TypeScript 7.1.
+
 ## 1.4.9
 
 - `get_my_grades` and `get_upcoming_due_dates` accept a course name or code through the new `course` parameter, so you can ask about a class without looking up its ID first.
