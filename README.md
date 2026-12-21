@@ -1,5 +1,7 @@
 <h1 align="center">Brightspace D2L MCP Server</h1>
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-anonymousonyx22-brightspace-d2l-mcp-12be2ad5/badge.svg)](https://www.tensorblock.co/mcp/servers/github-anonymousonyx22-brightspace-d2l-mcp-12be2ad5)
+
 <p align="center">
   <img src="assets/banner.svg" alt="Brightspace D2L MCP server: ask your AI what's due, what you've handed in, your grades and course files" width="100%">
 </p>
