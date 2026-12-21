@@ -1,6 +1,6 @@
 # Brightspace D2L MCP Server
 
-> MCP server that gives AI assistants and agents read access to D2L Brightspace. It returns due dates with real submission status, grades, assignments, rubrics, course content, announcements, discussions and class lists. It works at any school that uses D2L Brightspace, including schools with Microsoft, Duo, Okta or Shibboleth sign-in. It is read only and never stores a password. Current version: 1.4.10.
+> MCP server that gives AI assistants and agents read access to D2L Brightspace. It returns due dates with real submission status, grades, assignments, rubrics, course content, announcements, discussions, course search, groups and class lists. It works at any school that uses D2L Brightspace, including schools with Microsoft, Duo, Okta or Shibboleth sign-in. It is read only and never stores a password. Current version: 1.5.0.
 
 ## Install
 
@@ -8,16 +8,17 @@ Requirements are Node.js 20 or newer and Google Chrome or Microsoft Edge.
 
 Run this command in a terminal. It opens a browser window so the user can sign in, so do not run it silently in the background.
 
-npx brightspace-d2l-mcp setup
+npx -y brightspace-d2l-mcp@latest setup
 
 Setup asks for the school, opens a normal browser window where the user signs in the way they always do, and connects every supported AI app it finds. Afterwards restart the AI app.
 
 Useful options
 
-- npx brightspace-d2l-mcp setup --school yourschool.brightspace.com skips the school question
-- npx brightspace-d2l-mcp setup --apps claude-desktop,cursor only connects those apps
-- npx brightspace-d2l-mcp setup --skip-login signs in later on first use
-- npx brightspace-d2l-mcp setup --yes accepts every default
+- npx -y brightspace-d2l-mcp@latest setup --purdue (also supports --suny, --cuny, --waterloo, --mcgill, --western, --ottawa, --tmu, --carleton, --mun, --tudelft, --leiden, --utrecht, --nyu, --vanderbilt, --arizona)
+- npx -y brightspace-d2l-mcp@latest setup --school yourschool.brightspace.com skips the school question
+- npx -y brightspace-d2l-mcp@latest setup --apps claude-desktop,cursor only connects those apps
+- npx -y brightspace-d2l-mcp@latest setup --skip-login signs in later on first use
+- npx -y brightspace-d2l-mcp@latest setup --yes accepts every default
 
 App ids are claude-desktop, claude-code, cursor, vscode, windsurf, codex, gemini-cli, cline, roo-code, opencode, zed, lm-studio and kiro.
 
@@ -25,7 +26,7 @@ For any other app run npx brightspace-d2l-mcp config to print the MCP config JSO
 
 ## Tools
 
-17 MCP tools. None of them change anything in Brightspace.
+19 MCP tools. None of them change anything in Brightspace.
 
 - get_todo gives a prioritized to-do list across every course with what is due soon, overdue, not open yet and already done
 - get_upcoming_due_dates gives upcoming deadlines with the real submission status of each assignment, and accepts a course name or code
@@ -44,6 +45,8 @@ For any other app run npx brightspace-d2l-mcp config to print the MCP config JSO
 - export_due_dates_calendar builds an .ics calendar file of unfinished deadlines for Google Calendar, Apple Calendar and Outlook
 - get_calendar_events returns exams, tests, labs, classes and other events from the course calendars
 - get_whats_new gives a catch-up across all courses with new announcements, newly marked work, unread discussions and quizzes not tried yet
+- search_course searches across a course's content modules, files, announcements, and assignments for a keyword or phrase
+- get_my_groups lists the project, lab, or study groups you belong to in a course
 
 The server also offers MCP prompts: what_should_i_do_now, plan_my_week, weekly_digest, grade_target, exam_prep, summarize_assignment, put_deadlines_in_my_calendar, catch_me_up and when_are_my_exams.
 

@@ -39,14 +39,43 @@ const IDENTITY_PROVIDER_HOSTS = [
   "cas.",
 ];
 
+export const SCHOOL_PRESETS: Record<string, string> = {
+  purdue: "https://purdue.brightspace.com",
+  suny: "https://mylearning.suny.edu",
+  cuny: "https://brightspace.cuny.edu",
+  waterloo: "https://learn.uwaterloo.ca",
+  mcgill: "https://mycourses2.mcgill.ca",
+  western: "https://westernu.brightspace.com",
+  ottawa: "https://uottawa.brightspace.com",
+  tmu: "https://courses.torontomu.ca",
+  carleton: "https://brightspace.carleton.ca",
+  mun: "https://online.mun.ca",
+  tudelft: "https://brightspace.tudelft.nl",
+  leiden: "https://brightspace.universiteitleiden.nl",
+  utrecht: "https://uu.brightspace.com",
+  nyu: "https://brightspace.nyu.edu",
+  vanderbilt: "https://brightspace.vanderbilt.edu",
+  arizona: "https://d2l.arizona.edu",
+};
+
+export function resolveSchoolFlag(args: string[]): string | undefined {
+  for (const key of Object.keys(SCHOOL_PRESETS)) {
+    if (args.includes(`--${key}`)) return SCHOOL_PRESETS[key];
+  }
+  return undefined;
+}
+
 export async function resolveSchool(input: string): Promise<SchoolCheck> {
   const trimmed = input.trim();
   if (!trimmed) return { ok: false, reason: "Nothing was entered." };
 
+  const preset = SCHOOL_PRESETS[trimmed.toLowerCase()];
   // A short name like "yourschool" could be either of the hostnames D2L hands out.
-  const candidates = /^[a-z0-9-]+$/i.test(trimmed)
-    ? [`https://${trimmed}.brightspace.com`, `https://${trimmed}.desire2learn.com`]
-    : [normalizeSchoolUrl(trimmed)].filter((u): u is string => !!u);
+  const candidates = preset
+    ? [preset]
+    : /^[a-z0-9-]+$/i.test(trimmed)
+      ? [`https://${trimmed}.brightspace.com`, `https://${trimmed}.desire2learn.com`]
+      : [normalizeSchoolUrl(trimmed)].filter((u): u is string => !!u);
 
   if (candidates.length === 0) return { ok: false, reason: "That doesn't look like a web address." };
 

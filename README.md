@@ -54,8 +54,23 @@ An [MCP (Model Context Protocol)](https://modelcontextprotocol.io) server that g
 
 You need [Node.js 20 or newer](https://nodejs.org/) and Google Chrome or Microsoft Edge.
 
+**Option 1 — Let your AI install it** (paste into Claude Code, Cursor, or Codex):
+
+```text
+Install the Brightspace D2L MCP server for me. Follow the steps at
+https://raw.githubusercontent.com/AnonymousOnyx22/brightspace-d2l-mcp/main/LLMs.md
+```
+
+**Option 2 — Run one command yourself:**
+
 ```bash
-npx brightspace-d2l-mcp setup
+npx -y brightspace-d2l-mcp@latest setup
+```
+
+Or skip typing your school URL with a built-in flag (`--purdue`, `--suny`, `--cuny`, `--waterloo`, `--mcgill`, `--western`, `--ottawa`, `--tmu`, `--carleton`, `--mun`, `--tudelft`, `--leiden`, `--utrecht`, `--nyu`, `--vanderbilt`, `--arizona`):
+
+```bash
+npx -y brightspace-d2l-mcp@latest setup --purdue
 ```
 
 That's it. Setup asks for your school, opens a browser so you can sign in, and connects every AI app it finds.
@@ -166,7 +181,7 @@ This one checks your actual submission for every assignment:
 
 ## Tools
 
-17 MCP tools for D2L Brightspace. Everything reads from Brightspace and nothing is ever changed there:
+19 MCP tools for D2L Brightspace. Everything reads from Brightspace and nothing is ever changed there:
 
 | Tool | What it does |
 |---|---|
@@ -187,6 +202,8 @@ This one checks your actual submission for every assignment:
 | `export_due_dates_calendar` | Builds a calendar file (.ics) of your unfinished deadlines for Google Calendar, Apple Calendar and Outlook |
 | `get_calendar_events` | Exams, tests, labs, classes and other events from your course calendars |
 | `get_whats_new` | Catch-up across every course: new announcements, newly marked work, unread discussions and untried quizzes |
+| `search_course` | Searches across a course's content modules, files, announcements, and assignments for a keyword or phrase |
+| `get_my_groups` | Lists the project, lab, or study groups you belong to in a course |
 
 ## Prompts and example questions
 

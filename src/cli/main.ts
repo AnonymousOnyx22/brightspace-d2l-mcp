@@ -5,6 +5,7 @@ import { packageVersion } from "../utils/version.js";
 import { loginWithBrowser, LoginError, SessionStore, TokenManager } from "../auth/index.js";
 import { APP_IDS, detectClients, isConfiguredIn, removeFromClient, serverEntry } from "./clients.js";
 import { runSetup, printManualConfig } from "./setup.js";
+import { resolveSchoolFlag } from "./school.js";
 import { runDoctor } from "./doctor.js";
 import * as ui from "./ui.js";
 
@@ -19,7 +20,7 @@ export async function runCli(command: string, args: string[]): Promise<number> {
   switch (command) {
     case "setup":
       return runSetup({
-        school: flagValue(args, "--school"),
+        school: flagValue(args, "--school") ?? resolveSchoolFlag(args),
         yes: args.includes("--yes") || args.includes("-y"),
         skipLogin: args.includes("--skip-login"),
         apps: flagValue(args, "--apps")?.split(",").map((s) => s.trim()),
