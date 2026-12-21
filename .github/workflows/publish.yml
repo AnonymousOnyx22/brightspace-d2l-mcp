@@ -60,7 +60,12 @@ jobs:
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
+          version="$(node -p "require('./package.json').version")"
           if ! npm publish --provenance --access public 2>&1 | tee publish.log; then
+            if grep -q "E409" publish.log && npm view "brightspace-d2l-mcp@$version" version >/dev/null 2>&1; then
+              echo "brightspace-d2l-mcp@$version is already published on npm, continuing to MCP Registry."
+              exit 0
+            fi
             if grep -q "E404\|ENEEDAUTH\|E401\|E403" publish.log; then
               echo "::error::npm refused the publish. Set up trusted publishing for publish.yml on npmjs.com or add an NPM_TOKEN secret (see the top of publish.yml)."
             fi

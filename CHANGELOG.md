@@ -3,6 +3,8 @@
 ## 1.4.10
 
 - Update dependencies, including the MCP SDK (1.32.3), playwright-core 1.66 and TypeScript 7.1.
+- Point package metadata, `server.json`, and README links to the canonical `brightspacemcp.com` domain and expand npm search keywords.
+- Harden the GitHub Actions publish workflow against already-published `E409` conflicts so MCP Registry updates still run.
 
 ## 1.4.9
 
