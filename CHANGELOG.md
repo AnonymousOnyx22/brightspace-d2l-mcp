@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0
+
+- Add `search_course` tool to search across a course's content modules, files, announcements, and assignments.
+- Add `get_my_groups` tool to list your Brightspace lab, project, and study groups in a course.
+- Add built-in university setup flags (`--purdue`, `--suny`, `--cuny`, `--waterloo`, `--mcgill`, `--western`, `--ottawa`, `--tmu`, `--carleton`, `--mun`, `--tudelft`, `--leiden`, `--utrecht`, `--nyu`, `--vanderbilt`, `--arizona`).
+- Add `LLMs.md` one-paste AI installation guide for Claude Code, Cursor, and Codex.
+
 ## 1.4.10
 
 - Update dependencies, including the MCP SDK (1.32.3), playwright-core 1.66 and TypeScript 7.1.

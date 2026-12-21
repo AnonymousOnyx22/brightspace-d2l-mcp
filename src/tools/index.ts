@@ -17,6 +17,8 @@ export { registerGetGradeOutlook } from "./get-grade-outlook.js";
 export { registerExportDueDatesCalendar } from "./export-due-dates-calendar.js";
 export { registerGetCalendarEvents } from "./get-calendar-events.js";
 export { registerGetWhatsNew } from "./get-whats-new.js";
+export { registerSearchCourse } from "./search-course.js";
+export { registerGetMyGroups } from "./get-my-groups.js";
 
 // Re-export shared helpers and schemas for convenience
 export { toolResponse, errorResponse, sanitizeError } from "./tool-helpers.js";

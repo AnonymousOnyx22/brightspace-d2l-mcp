@@ -38,7 +38,7 @@ describe("release metadata", () => {
     expect(prepublish).toContain("npm test");
   });
 
-  it("lists exactly the 17 registered tools in README.md", () => {
+  it("lists exactly the 19 registered tools in README.md", () => {
     const readme = fs.readFileSync(path.join(root, "README.md"), "utf8");
     const toolsSection = readme.slice(readme.indexOf("## Tools"), readme.indexOf("## Prompts and example questions"));
     const toolNames = [...toolsSection.matchAll(/\| `(\w+)` \|/g)].map((m) => m[1]);
@@ -60,6 +60,8 @@ describe("release metadata", () => {
       "export_due_dates_calendar",
       "get_calendar_events",
       "get_whats_new",
+      "search_course",
+      "get_my_groups",
     ];
     expect(new Set(toolNames)).toEqual(new Set(expected));
   });

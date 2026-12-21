@@ -28,6 +28,8 @@ import {
   registerExportDueDatesCalendar,
   registerGetCalendarEvents,
   registerGetWhatsNew,
+  registerSearchCourse,
+  registerGetMyGroups,
 } from "./tools/index.js";
 import { registerPrompts } from "./prompts.js";
 
@@ -108,6 +110,8 @@ function createMcpServer({ config, apiClient }: Backend): McpServer {
   registerExportDueDatesCalendar(server, apiClient, config);
   registerGetCalendarEvents(server, apiClient, config);
   registerGetWhatsNew(server, apiClient, config);
+  registerSearchCourse(server, apiClient);
+  registerGetMyGroups(server, apiClient);
   registerPrompts(server);
   return server;
 }

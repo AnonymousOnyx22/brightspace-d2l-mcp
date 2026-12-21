@@ -143,3 +143,22 @@ export const GetWhatsNewSchema = z.object({
   sinceDays: z.coerce.number().int().min(1).max(30).default(7).describe("How many days back to look for new announcements"),
   courseId: z.coerce.number().int().positive().optional().describe("Only check this course"),
 });
+
+export const SearchCourseSchema = z.object({
+  query: z.string().trim().min(1).max(200)
+    .describe("Keyword or phrase to search for across course content, announcements, and assignments (e.g. 'midterm', 'late policy', 'lab 3')."),
+  courseId: z.coerce.number().int().positive().optional()
+    .describe("Course ID to search in."),
+  course: z.string().trim().min(1).optional()
+    .describe("Course name or code to search in, for example \"CS 101\". Use this instead of courseId when you know the name."),
+  limit: z.coerce.number().int().min(1).max(100).default(25)
+    .describe("Maximum number of matches to return (default 25)."),
+});
+
+export const GetMyGroupsSchema = z.object({
+  courseId: z.coerce.number().int().positive().optional()
+    .describe("Course ID to get your groups for."),
+  course: z.string().trim().min(1).optional()
+    .describe("Course name or code to get your groups for, for example \"CS 101\". Use this instead of courseId when you know the name."),
+});
+
